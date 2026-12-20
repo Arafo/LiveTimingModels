@@ -1,4 +1,5 @@
 import Foundation
+import SWCompression
 
 public struct CarData: Codable, Sendable {
     public var entries: [CarDataEntry]
@@ -9,6 +10,26 @@ public struct CarData: Codable, Sendable {
 
     enum CodingKeys: String, CodingKey {
         case entries = "Entries"
+    }
+
+    public init(from decoder: any Decoder) throws {
+        if let container = try? decoder.container(keyedBy: CodingKeys.self) {
+            self.entries = try container.decodeIfPresent([CarDataEntry].self, forKey: .entries) ?? []
+        } else {
+            let container = try decoder.singleValueContainer()
+            let encodedData = try container.decode(String.self)
+
+            guard let decodedData = Data(base64Encoded: encodedData) else {
+                throw DecodingError.dataCorruptedError(
+                    in: container,
+                    debugDescription: "CarData.z payload is not valid base64."
+                )
+            }
+
+            let decompressedData = try Deflate.decompress(data: decodedData)
+            let decoded = try JSONDecoder().decode(CarData.self, from: decompressedData)
+            self.entries = decoded.entries
+        }
     }
 }
 
