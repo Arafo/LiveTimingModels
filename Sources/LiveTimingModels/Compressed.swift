@@ -2,11 +2,11 @@ import Foundation
 import SWCompression
 
 /// A .z topic can arrive as Base64-encoded raw DEFLATE or as an expanded JSON object.
-struct Compressed<Value: Codable & Sendable>: Codable, Sendable {
-    let value: Value
+public struct Compressed<Value: Codable & Sendable>: Codable, Sendable {
+    public let value: Value
     private let wasCompressed: Bool
 
-    init(from decoder: any Decoder) throws {
+    public init(from decoder: any Decoder) throws {
         let container = try decoder.singleValueContainer()
         guard let string = try? container.decode(String.self) else {
             value = try container.decode(Value.self)
@@ -31,7 +31,7 @@ struct Compressed<Value: Codable & Sendable>: Codable, Sendable {
         }
     }
 
-    func encode(to encoder: any Encoder) throws {
+    public func encode(to encoder: any Encoder) throws {
         var container = encoder.singleValueContainer()
         if wasCompressed {
             let json = try JSONEncoder().encode(value)
