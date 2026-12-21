@@ -13,6 +13,7 @@ public struct LiveTimingState: Codable, Sendable {
         raceControlMessages: RaceControlMessages? = nil,
         sessionInfo: SessionInfo? = nil,
         sessionData: SessionData? = nil,
+        sessionStatus: SessionStatus? = nil,
         lapCount: LapCount = .empty,
         timingData: TimingData = .empty,
         teamRadio: TeamRadio? = nil,
@@ -34,6 +35,7 @@ public struct LiveTimingState: Codable, Sendable {
         self.raceControlMessages = raceControlMessages
         self.sessionInfo = sessionInfo
         self.sessionData = sessionData
+        self.sessionStatus = sessionStatus
         self.lapCount = lapCount
         self.timingData = timingData
         self.teamRadio = teamRadio
@@ -56,6 +58,7 @@ public struct LiveTimingState: Codable, Sendable {
     public var raceControlMessages: RaceControlMessages?
     public var sessionInfo: SessionInfo?
     public var sessionData: SessionData?
+    public var sessionStatus: SessionStatus?
     public var lapCount: LapCount = .empty
     public var timingData: TimingData = .empty
     public var teamRadio: TeamRadio?

@@ -79,9 +79,7 @@ extension CarData {
 
 extension CarData {
     public mutating func merge(with delta: CarData) {
-        entries.append(contentsOf: delta.entries)
-        if let latest = entries.last {
-            entries = [latest]
-        }
+        guard !delta.entries.isEmpty else { return }
+        entries = delta.entries
     }
 }
