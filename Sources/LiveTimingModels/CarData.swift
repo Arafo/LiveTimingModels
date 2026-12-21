@@ -78,7 +78,6 @@ extension CarData {
 }
 
 extension CarData {
-    /// Replaces the readings with the new batch, keeping the previous one when the delta carries none.
     public mutating func merge(with delta: CarData) {
         guard !delta.entries.isEmpty else { return }
         entries = delta.entries
