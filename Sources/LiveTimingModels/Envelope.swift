@@ -12,6 +12,7 @@ public struct Envelope: Codable, Sendable {
     public let raceControlMessages: RaceControlMessages?
     public let sessionInfo: SessionInfo?
     public let sessionData: SessionData?
+    public let sessionStatus: SessionStatus?
     public let lapCount: LapCount?
     public let timingData: TimingData?
     public let teamRadio: TeamRadio?
@@ -35,6 +36,7 @@ public struct Envelope: Codable, Sendable {
         case raceControlMessages = "RaceControlMessages"
         case sessionInfo = "SessionInfo"
         case sessionData = "SessionData"
+        case sessionStatus = "SessionStatus"
         case lapCount = "LapCount"
         case timingData = "TimingData"
         case teamRadio = "TeamRadio"

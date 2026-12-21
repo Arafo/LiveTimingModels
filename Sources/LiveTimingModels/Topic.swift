@@ -14,6 +14,7 @@ public enum Topic: String, Equatable, Hashable, CaseIterable, Decodable, Sendabl
     case raceControlMessages = "RaceControlMessages"
     case sessionInfo = "SessionInfo"
     case sessionData = "SessionData"
+    case sessionStatus = "SessionStatus"
     case lapCount = "LapCount"
     case timingData = "TimingData"
     case championshipPrediction = "ChampionshipPrediction"

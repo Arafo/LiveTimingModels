@@ -12,6 +12,7 @@ struct LiveTimingStateTests {
         #expect(state.raceControlMessages == nil)
         #expect(state.sessionInfo == nil)
         #expect(state.sessionData == nil)
+        #expect(state.sessionStatus == nil)
         #expect(state.teamRadio == nil)
         #expect(state.tyreStintSeries == nil)
         #expect(state.championshipPrediction == nil)
