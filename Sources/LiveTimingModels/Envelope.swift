@@ -19,9 +19,14 @@ public struct Envelope: Codable, Sendable {
     public let championshipPrediction: ChampionshipPrediction?
     public let pitStopSeries: PitStopSeries?
     public let pitLaneTimeCollection: PitLaneTimeCollection?
-    public let carData: CarData?
+    private let rawCarData: CarData?
+    private let compressedCarData: Compressed<CarData>?
+    public var carData: CarData? { rawCarData ?? compressedCarData?.value }
     public let position: PositionData?
-    public let positionZ: PositionZ?
+    private let compressedPosition: Compressed<PositionZ.Payload>?
+    public var positionZ: PositionZ? {
+        compressedPosition.map { PositionZ(position: $0.value.position) }
+    }
 
     enum CodingKeys: String, CodingKey {
         case heartbeat = "Heartbeat"
@@ -42,8 +47,9 @@ public struct Envelope: Codable, Sendable {
         case championshipPrediction = "ChampionshipPrediction"
         case pitStopSeries = "PitStopSeries"
         case pitLaneTimeCollection = "PitLaneTimeCollection"
-        case carData = "CarData"
+        case rawCarData = "CarData"
+        case compressedCarData = "CarData.z"
         case position = "Position"
-        case positionZ = "Position.z"
+        case compressedPosition = "Position.z"
     }
 }
